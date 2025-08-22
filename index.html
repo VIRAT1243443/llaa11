@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KitchenTap Pro</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f8f9fb;
+      color: #333;
+    }
+    header {
+      background: #fff;
+      padding: 15px 30px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    header h1 {
+      color: #0073e6;
+      font-size: 20px;
+      margin: 0;
+    }
+    header span {
+      font-size: 14px;
+      color: #555;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .product-img {
+      flex: 1 1 400px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .product-img img {
+      width: 100%;
+      border-radius: 10px;
+    }
+    .product-info {
+      flex: 1 1 400px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .product-info h2 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+    .price {
+      font-size: 20px;
+      color: #e60023;
+      margin-bottom: 15px;
+    }
+    .price del {
+      color: #999;
+      margin-right: 10px;
+    }
+    .features {
+      margin: 15px 0;
+    }
+    .features h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      color: #004080;
+    }
+    .features ul {
+      list-style: none;
+      padding: 0;
+    }
+    .features ul li {
+      margin: 8px 0;
+      padding-left: 28px;
+      position: relative;
+    }
+    .features ul li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: green;
+      font-weight: bold;
+    }
+    .buy-btn {
+      display: inline-block;
+      padding: 14px 22px;
+      background: #3da9fc;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 8px;
+      text-decoration: none;
+      text-align: center;
+      margin-top: 15px;
+      cursor: pointer;
+      border: none;
+      transition: background 0.3s;
+    }
+    .buy-btn:hover {
+      background: #0073e6;
+    }
+    /* ---------- Modals Styling (unchanged) ---------- */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+    .modal-content {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      width: 95%;
+      max-width: 400px;
+      text-align: center;
+      position: relative;
+    }
+    .close {
+      position: absolute;
+      right: 15px;
+      top: 10px;
+      cursor: pointer;
+      font-size: 22px;
+    }
+    .thankyou {
+      font-size: 18px;
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>KitchenTap Pro</h1>
+    <span>Free Shipping | Cash on Delivery</span>
+  </header>
+
+  <div class="container">
+    <!-- Product Image Section -->
+    <div class="product-img">
+      <img src="https://images.meesho.com/images/products/565052666/m9bez_512.avif?" alt="Kitchen Tap">
+    </div>
+
+    <!-- Product Info Section -->
+    <div class="product-info">
+      <h2>3-in-1 Mode Splash Head for Kitchen Sink Tap</h2>
+      <p class="price"><del>₹999</del> ₹289</p>
+      <p>Upgrade your kitchen sink with this versatile 3-in-1 splash head. Designed to fit most standard taps, this chrome-finished accessory provides multiple water flow options for your daily kitchen tasks.</p>
+      <div class="features">
+        <h3>Key Features:</h3>
+        <ul>
+          <li>3 spray modes: Stream, Spray, and Pause</li>
+          <li>Universal fit for most kitchen sink taps</li>
+          <li>Durable chrome finish</li>
+          <li>Easy installation - no tools required</li>
+          <li>Water-saving design</li>
+          <li>Pack of 1</li>
+        </ul>
+      </div>
+      <button class="buy-btn" onclick="openBuyModal()">Buy Now</button>
+    </div>
+  </div>
+
+  <!-- ---------- Buy Modal ---------- -->
+  <div class="modal" id="buyModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeBuyModal()">&times;</span>
+      <h3>Enter Your Details</h3>
+      <input type="text" id="name" placeholder="Your Name" style="width:90%;margin:5px;"><br>
+      <input type="text" id="phone" placeholder="Phone Number" style="width:90%;margin:5px;"><br>
+      <input type="text" id="address" placeholder="Full Address" style="width:90%;margin:5px;"><br>
+      <button class="buy-btn" onclick="placeOrder()">Place Order</button>
+    </div>
+  </div>
+
+  <!-- ---------- Thank You Modal ---------- -->
+  <div class="modal" id="thankyouModal">
+    <div class="modal-content">
+      <p class="thankyou">✅ Order Placed! Thank You</p>
+      <p>Delivery in 7 days.</p>
+    </div>
+  </div>
+
+  <!-- ---------- Orders Modal ---------- -->
+  <div class="modal" id="ordersModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeOrdersModal()">&times;</span>
+      <h3>Your Orders</h3>
+      <div id="ordersList"></div>
+    </div>
+  </div>
+
+  <!-- ---------- Admin Orders Modal ---------- -->
+  <div class="modal" id="adminOrders">
+    <div class="modal-content">
+      <h3>Admin Orders Panel</h3>
+      <div id="adminOrdersList"></div>
+    </div>
+  </div>
+
+  <script>
+    // Open Buy Modal
+    function openBuyModal() {
+      document.getElementById("buyModal").style.display = "flex";
+    }
+    function closeBuyModal() {
+      document.getElementById("buyModal").style.display = "none";
+    }
+
+    // Place Order
+    function placeOrder() {
+      let name = document.getElementById("name").value;
+      let phone = document.getElementById("phone").value;
+      let address = document.getElementById("address").value;
+
+      if (!name || !phone || !address) {
+        alert("Please fill all details");
+        return;
+      }
+
+      let order = {
+        product: "3-in-1 Mode Splash Head",
+        name,
+        phone,
+        address,
+        payment: "Cash on Delivery"
+      };
+
+      // Save orders in localStorage
+      let orders = JSON.parse(localStorage.getItem("orders")) || [];
+      orders.push(order);
+      localStorage.setItem("orders", JSON.stringify(orders));
+
+      // Close buy modal
+      closeBuyModal();
+
+      // Show thank you modal
+      let thankyouModal = document.getElementById("thankyouModal");
+      thankyouModal.style.display = "flex";
+
+      setTimeout(() => {
+        thankyouModal.style.display = "none";
+      }, 5000);
+    }
+
+    // Show Orders
+    function showOrders() {
+      let orders = JSON.parse(localStorage.getItem("orders")) || [];
+      let ordersList = document.getElementById("ordersList");
+      ordersList.innerHTML = "";
+
+      if (orders.length === 0) {
+        ordersList.innerHTML = "<p>No orders yet.</p>";
+      } else {
+        orders.forEach((o) => {
+          ordersList.innerHTML += `
+            <div style="margin-bottom:10px;padding:10px;border:1px solid #ddd;border-radius:6px;text-align:left;">
+              <b>Product:</b> ${o.product}<br>
+              <b>Name:</b> ${o.name}<br>
+              <b>Phone:</b> ${o.phone}<br>
+              <b>Address:</b> ${o.address}<br>
+              <b>Payment:</b> ${o.payment}
+            </div>
+          `;
+        });
+      }
+
+      document.getElementById("ordersModal").style.display = "flex";
+    }
+    function closeOrdersModal() {
+      document.getElementById("ordersModal").style.display = "none";
+    }
+
+    // Admin Panel (~ key open, ESC close)
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "~") {
+        let orders = JSON.parse(localStorage.getItem("orders")) || [];
+        let adminOrdersList = document.getElementById("adminOrdersList");
+        adminOrdersList.innerHTML = "";
+
+        if (orders.length === 0) {
+          adminOrdersList.innerHTML = "<p>No orders found.</p>";
+        } else {
+          orders.forEach((o, i) => {
+            adminOrdersList.innerHTML += `
+              <div style="margin-bottom:10px;padding:10px;border:1px solid #ddd;border-radius:6px;text-align:left;">
+                <b>Product:</b> ${o.product}<br>
+                <b>Name:</b> ${o.name}<br>
+                <b>Phone:</b> ${o.phone}<br>
+                <b>Address:</b> ${o.address}<br>
+                <b>Payment:</b> ${o.payment}<br>
+                <button onclick="deleteAdminOrder(${i})" style="margin-top:5px;padding:5px 10px;background:red;color:#fff;border:none;border-radius:4px;cursor:pointer;">Delete</button>
+              </div>
+            `;
+          });
+        }
+
+        document.getElementById("adminOrders").style.display = "flex";
+      }
+      if (e.key === "Escape") {
+        document.getElementById("adminOrders").style.display = "none";
+      }
+    });
+
+    // Delete Order for Admin
+    function deleteAdminOrder(index) {
+      let orders = JSON.parse(localStorage.getItem("orders")) || [];
+      orders.splice(index, 1); // remove selected order
+      localStorage.setItem("orders", JSON.stringify(orders));
+
+      // reopen admin panel after deletion to refresh
+      document.getElementById("adminOrders").style.display = "none";
+      document.dispatchEvent(new KeyboardEvent("keydown", {key: "~"}));
+    }
+  </script>
+
+</body>
+</html>
